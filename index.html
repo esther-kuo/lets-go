@@ -50,10 +50,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mt:hover{width:calc(var(--ph) * .038)}
 .mt[aria-current=true]{width:calc(var(--ph) * .046);background:#fff;color:#C01229;border-color:#C01229;border-width:2px;margin-left:-2px;box-shadow:3px 3px 10px rgb(58 34 36 / .18)}
 /* bottom tabs */
-.btabs{position:absolute;top:100%;left:6%;display:flex;gap:4px;transition:left .6s ease}
+.btabs{position:absolute;top:100%;left:6%;display:flex;gap:3px;transition:left .6s ease}
 .bookbox.closed .btabs{left:auto;right:4%}
 .bt[hidden]{display:none}
-.bt{position:relative;min-height:0;height:34px;padding:0 18px;border-radius:0 0 12px 12px;font-weight:400;font-size:16px;font-family:Itim,'Huninn',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:inset 0 6px 6px -4px rgb(0 0 0 / .12)}
+.bt{position:relative;min-height:0;height:clamp(26px,calc(var(--ph) * .056),34px);padding:0 clamp(6px,calc(var(--ph) * .03),18px);border-radius:0 0 12px 12px;font-weight:400;font-size:clamp(11px,calc(var(--ph) * .027),16px);font-family:Itim,'Huninn',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:.45em;box-shadow:inset 0 6px 6px -4px rgb(0 0 0 / .12)}
 .yrbox{position:relative}
 .bt.y{background:#F4C9CB;color:#960C20}
 .bt.y svg{width:14px;height:14px;transition:transform .2s}
@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .bt.a{background:#FBE7E8;color:#960C20}
 .bt.a img{width:20px;height:20px;border-radius:50%}
 .app.popen .bt.s{background:#960C20;color:#fff}
-.bt svg{width:18px;height:18px}
+.bt svg{width:clamp(0px,calc((var(--ph) - 300px) * .2),1.1em);height:1.1em;flex:none}
 .slot{position:absolute;top:0;width:50%;height:100%}
 .slot.l{left:0}.slot.r{left:50%}
 .book::after{content:"";position:absolute;left:50%;top:2%;bottom:2%;width:0;box-shadow:0 0 18px 6px rgb(58 34 36 / .12);pointer-events:none;z-index:4}
@@ -105,13 +105,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .float{position:absolute;left:16px;top:16px;bottom:16px;width:236px;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgb(58 34 36 / .22);display:flex;flex-direction:column;transform:translateX(calc(-100% - 30px));opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
 .app.popen .float{transform:none;opacity:1;pointer-events:auto}
 .fh{display:flex;align-items:center;gap:2px;padding:12px 12px 0 12px;position:relative}
-.fh .sp{flex:1}
-.dv{width:1px;height:18px;background:var(--line);margin:0 4px}
-.tb{min-height:34px;width:34px;display:grid;place-items:center;color:var(--soft);border-radius:10px;background:transparent;transition:color .15s}
-.tb svg,.x svg{width:18px;height:18px}
-.tb:hover:not([disabled]){color:var(--ink)}
-.tb[disabled]{opacity:.3;cursor:default}
-.tb[aria-pressed=true],.tb[aria-expanded=true]{color:var(--red)}
+.dv{width:1.5px;height:18px;background:#F4C9CB;margin:0 5px;border-radius:1px}
+.tb{min-height:36px;width:36px;display:grid;place-items:center;color:var(--red);border-radius:12px;background:transparent;transition:background .15s,color .15s}
+.tb svg{width:19px;height:19px}
+.tb:hover:not([disabled]){background:#FBE7E8}
+.tb[disabled]{color:#F0BFC2;cursor:default}
+.tb[aria-pressed=true],.tb[aria-expanded=true]{background:#F4C9CB}
+/* side handle: folds the panel away, sits on its outer edge */
+.hdl{position:absolute;right:-15px;top:50%;width:16px;min-height:56px;height:56px;margin-top:-28px;padding:0;border-radius:0 10px 10px 0;background:#F4C9CB;color:var(--red);display:grid;place-items:center;box-shadow:3px 2px 8px rgb(58 34 36 / .12)}
+.hdl svg{width:14px;height:14px}
+.hdl:hover{background:#EFB7BA}
+.hint{position:absolute;left:12px;right:12px;top:58px;z-index:2;padding:8px 12px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;line-height:1.4;box-shadow:0 6px 16px rgb(58 34 36 / .18);animation:hintIn .2s ease-out}
+.hint[hidden]{display:none}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}}
+/* 超渡 gets its own centred row under a dotted line */
+.sbtn.solo{grid-column:2;position:relative;margin-top:10px}
+.sbtn.solo::before{content:"";position:absolute;left:-110%;right:-110%;top:-10px;border-top:2px dotted #F4C9CB}
+.toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;text-align:center;animation:hintIn .2s ease-out}
 .cfm{margin:8px 12px 0;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgb(58 34 36 / .12);color:var(--ink);font-size:14px}
 .cfm[hidden]{display:none}
 .cfm p{margin:0 0 10px}
@@ -131,7 +141,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ts{font-family:'Chiron GoRound TC','Noto Sans TC',sans-serif;font-weight:900;color:#5FA0FF;line-height:1.02;text-align:center;word-break:break-all;display:block}
 .ts.en{font-family:Fredoka,sans-serif;font-weight:700;word-break:normal}
 .ts.seal{color:#5FA0FF;border:.14em double currentColor;border-radius:50%;padding:.3em .2em;aspect-ratio:1;display:grid;place-items:center}
-@media(max-width:760px){.float{top:auto;height:46dvh;left:10px;right:10px;width:auto;transform:translateY(110%)}.sgrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:760px){.hdl{right:auto;left:50%;top:-15px;margin:0 0 0 -28px;width:56px;height:16px;min-height:16px;border-radius:10px 10px 0 0}.hdl svg{transform:rotate(-90deg)}.float{top:auto;height:46dvh;left:10px;right:10px;width:auto;transform:translateY(110%)}.sgrid{grid-template-columns:repeat(5,1fr)}}
 </style>
 <div class="app popen" id="app">
 <main class="stage" id="stage">
@@ -151,12 +161,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <aside class="float" aria-label="印章">
   <div class="fh">
     <button class="tb" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3.5l12 8.8-5.3.8 3.1 6.2-2.6 1.2-3-6.2L6 18z"/></svg></button>
+    <button class="tb" id="ers" aria-label="橡皮擦：點一下擦一個，按住拖曳一路擦" title="橡皮擦：點一下擦一個，按住拖曳一路擦" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 20H20"/><path d="M4.3 15.2l9.9-9.9a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 19.5a2 2 0 0 1-1.4.5H8.4a2 2 0 0 1-1.4-.6l-2.7-2.7a1 1 0 0 1 0-1.5z"/><path d="M9 10.5l5.5 5.5"/></svg></button>
     <span class="dv"></span>
     <button class="tb" id="undo" aria-label="上一步" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="tb" id="redo" aria-label="下一步" title="下一步（Ctrl+Y）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <span class="dv"></span>
     <button class="tb" id="clr" aria-label="清除這些頁面的印章" title="清除這些頁面的印章" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
-    <span class="sp"></span><button class="x" id="pClose" aria-label="收起印章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</div>
+  <button class="hdl" id="pClose" aria-label="收起印章" title="收起印章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+  <div class="hint" id="hint" role="status" hidden></div>
   <div class="cfm" id="cfm" role="dialog" aria-label="確認清除" hidden><p id="cfmt"></p><div><button id="cfmY">清除</button><button id="cfmN">取消</button></div></div>
   <div class="sgrid" id="sgrid"></div>
 </aside>
@@ -371,8 +384,8 @@ function turnTo(target,dir){
 /* ---------- stamps ---------- */
 function renderDrawer(){
   const tb=(t,src,lab,on,c)=>'<button class="sbtn '+c+'" style="--sc:#C01229" data-t="'+t+'" aria-pressed="'+on+'" aria-label="'+lab+'" title="'+lab+'"><img src="'+src+'" alt=""></button>';
-  $("sgrid").innerHTML=STAMPS.map(s=>'<button class="sbtn" data-t="'+s[0]+'"'+(s[0]==="chaodu"?' style="--sc:#E8AA05"':"")+' aria-pressed="'+(tool===s[0])+'" aria-label="'+esc(s[1])+'">'+stampHTML(s[0])+"</button>").join("")+tb("erase","assets/eraser.webp","橡皮擦",tool==="erase","er");
-  $("ptr").setAttribute("aria-pressed",!tool);
+  $("sgrid").innerHTML=STAMPS.map(s=>'<button class="sbtn'+(s[0]==="chaodu"?' solo" style="--sc:#E8AA05"':'"')+' data-t="'+s[0]+'" aria-pressed="'+(tool===s[0])+'" aria-label="'+esc(s[1])+'">'+stampHTML(s[0])+"</button>").join("");
+  $("ptr").setAttribute("aria-pressed",!tool);$("ers").setAttribute("aria-pressed",tool==="erase");
   $("follow").innerHTML=tool==="erase"?'<img src="assets/eraser.webp" alt="">':tool?stampHTML(tool):"";
   $("follow").classList.toggle("er",tool==="erase");
   if(!tool)$("follow").style.display="none";
@@ -502,6 +515,10 @@ $("pClose").addEventListener("click",()=>setPanel(false));
 $("undo").addEventListener("click",()=>stepHist(UNDO,REDO));
 $("redo").addEventListener("click",()=>stepHist(REDO,UNDO));
 $("ptr").addEventListener("click",()=>{tool=null;renderDrawer()});
+let hinted=false;
+$("ers").addEventListener("click",()=>{tool=tool==="erase"?null:"erase";renderDrawer();if(tool&&!hinted){hinted=true;hint("點一下擦一個印章，按住拖曳可以一路擦過去")}if(narrow()&&tool)setPanel(false)});
+function hint(t){const h=$("hint");h.textContent=t;h.hidden=false;clearTimeout(hint.t);hint.t=setTimeout(()=>h.hidden=true,3200)}
+function toast(t){let el=document.querySelector(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>el.remove(),3200)}
 $("clr").addEventListener("click",()=>cfm($("cfm").hidden));
 $("cfmY").addEventListener("click",clearOpen);
 $("cfmN").addEventListener("click",()=>{cfm(false);$("clr").focus()});
@@ -526,8 +543,7 @@ render();renderDrawer();
 /* ---------- account (Firebase, see cloud.js) ---------- */
 let who=null;
 function acctUI(){
-  const b=$("acct");if(!window.lsgCloud||!window.lsgCloud.enabled){b.hidden=true;return}
-  b.hidden=false;
+  const b=$("acct");b.hidden=false;
   $("acctv").textContent=who?"Log out":"Log in";
   b.title=who?("已登入："+(who.email||who.name||"")+"，按一下登出"):"用 Google 帳號登入，換電腦也看得到你的手帳";
   $("acctpic").hidden=!who||!who.photo;if(who&&who.photo)$("acctpic").src=who.photo;
@@ -539,7 +555,7 @@ window.lsgOnUser=u=>{
   acctUI();if(!busy)render();
 };
 $("acct").addEventListener("click",async()=>{
-  const c=window.lsgCloud;if(!c)return;
+  const c=window.lsgCloud;if(!c||!c.enabled){toast("登入功能還在設定中，現在的內容會先存在這台電腦");return}
   try{if(who)await c.logout();else await c.login()}
   catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")alert("登入失敗："+(e.message||e))}
 });
