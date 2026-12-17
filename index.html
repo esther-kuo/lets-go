@@ -129,10 +129,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .x svg{width:16px;height:16px}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px 16px;overflow:auto}
 .sbtn{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;padding:6px;background:transparent;border:0;transition:transform .15s,background .15s}
-.sbtn:hover{background:var(--pink)}
+.sbtn:hover{background:color-mix(in srgb,var(--sc) 6%,transparent)}
 .sbtn:hover{transform:rotate(-4deg)}
 .sbtn{--sc:#236BE0}
-.sbtn[aria-pressed=true]{background:color-mix(in srgb,var(--sc) 10%,transparent);box-shadow:inset 0 0 0 2.5px var(--sc)}
+.sbtn[aria-pressed=true]{background:color-mix(in srgb,var(--sc) 12%,transparent);box-shadow:inset 0 0 0 2.5px var(--sc)}
 .sbtn img{width:100%;height:100%;object-fit:contain}
 .ts{font-family:'Chiron GoRound TC','Noto Sans TC',sans-serif;font-weight:900;color:#5FA0FF;line-height:1.02;text-align:center;word-break:break-all;display:block}
 .ts.en{font-family:Fredoka,sans-serif;font-weight:700;word-break:normal}
