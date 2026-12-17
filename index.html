@@ -118,9 +118,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hint{position:absolute;left:12px;right:12px;top:58px;z-index:2;padding:8px 12px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;line-height:1.4;box-shadow:0 6px 16px rgb(58 34 36 / .18);animation:hintIn .2s ease-out}
 .hint[hidden]{display:none}
 @keyframes hintIn{from{opacity:0;transform:translateY(-4px)}}
-/* 超渡 gets its own centred row under a dotted line */
-.sbtn.solo{grid-column:2;position:relative;margin-top:10px}
-.sbtn.solo::before{content:"";position:absolute;left:-110%;right:-110%;top:-10px;border-top:2px dotted #F4C9CB}
 .toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;text-align:center;animation:hintIn .2s ease-out}
 .cfm{margin:8px 12px 0;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgb(58 34 36 / .12);color:var(--ink);font-size:14px}
 .cfm[hidden]{display:none}
@@ -160,13 +157,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </main>
 <aside class="float" aria-label="印章">
   <div class="fh">
-    <button class="tb" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3.5l12 8.8-5.3.8 3.1 6.2-2.6 1.2-3-6.2L6 18z"/></svg></button>
-    <button class="tb" id="ers" aria-label="橡皮擦：點一下擦一個，按住拖曳一路擦" title="橡皮擦：點一下擦一個，按住拖曳一路擦" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 20H20"/><path d="M4.3 15.2l9.9-9.9a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 19.5a2 2 0 0 1-1.4.5H8.4a2 2 0 0 1-1.4-.6l-2.7-2.7a1 1 0 0 1 0-1.5z"/><path d="M9 10.5l5.5 5.5"/></svg></button>
-    <span class="dv"></span>
     <button class="tb" id="undo" aria-label="上一步" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="tb" id="redo" aria-label="下一步" title="下一步（Ctrl+Y）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <span class="dv"></span>
+    <button class="tb" id="ers" aria-label="橡皮擦：點一下擦一個，按住拖曳一路擦" title="橡皮擦：點一下擦一個，按住拖曳一路擦" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 20H20"/><path d="M4.3 15.2l9.9-9.9a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 19.5a2 2 0 0 1-1.4.5H8.4a2 2 0 0 1-1.4-.6l-2.7-2.7a1 1 0 0 1 0-1.5z"/><path d="M9 10.5l5.5 5.5"/></svg></button>
     <button class="tb" id="clr" aria-label="清除這些頁面的印章" title="清除這些頁面的印章" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
+    <span class="dv"></span>
+    <button class="tb" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3.5l12 8.8-5.3.8 3.1 6.2-2.6 1.2-3-6.2L6 18z"/></svg></button>
 </div>
   <button class="hdl" id="pClose" aria-label="收起印章" title="收起印章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button>
   <div class="hint" id="hint" role="status" hidden></div>
@@ -384,7 +381,7 @@ function turnTo(target,dir){
 /* ---------- stamps ---------- */
 function renderDrawer(){
   const tb=(t,src,lab,on,c)=>'<button class="sbtn '+c+'" style="--sc:#C01229" data-t="'+t+'" aria-pressed="'+on+'" aria-label="'+lab+'" title="'+lab+'"><img src="'+src+'" alt=""></button>';
-  $("sgrid").innerHTML=STAMPS.map(s=>'<button class="sbtn'+(s[0]==="chaodu"?' solo" style="--sc:#E8AA05"':'"')+' data-t="'+s[0]+'" aria-pressed="'+(tool===s[0])+'" aria-label="'+esc(s[1])+'">'+stampHTML(s[0])+"</button>").join("");
+  $("sgrid").innerHTML=STAMPS.map(s=>'<button class="sbtn"'+(s[0]==="chaodu"?' style="--sc:#E8AA05"':"")+' data-t="'+s[0]+'" aria-pressed="'+(tool===s[0])+'" aria-label="'+esc(s[1])+'">'+stampHTML(s[0])+"</button>").join("");
   $("ptr").setAttribute("aria-pressed",!tool);$("ers").setAttribute("aria-pressed",tool==="erase");
   $("follow").innerHTML=tool==="erase"?'<img src="assets/eraser.webp" alt="">':tool?stampHTML(tool):"";
   $("follow").classList.toggle("er",tool==="erase");
