@@ -436,13 +436,6 @@ $("book").addEventListener("pointerdown",e=>{
     if(li>=0&&D.gone[li]){D.gone[li]=false;render();commit(m,p)}
     return;
   }
-  if(tool==="chaodu"&&li>=0&&!D.gone[li]&&D.go[li].trim()){
-    const inp=pg.querySelector('.ln[data-i="'+li+'"]'),ir=inp.getBoundingClientRect();inp.readOnly=true;inp.blur();
-    rubberAt(ir.left+ir.width*.86,ir.top+ir.height/2);busy=true;
-    const fin=()=>{busy=false;D.go[li]="";D.gone[li]=true;fresh="g"+li;render();commit(m,p)};
-    if(still())fin();else setTimeout(()=>{inp.classList.add("ghost");setTimeout(fin,900)},350);
-    return;
-  }
   if(D.fs[k].length>=40)return;
   rubberAt(e.clientX,e.clientY);
   D.fs[k].push({t:tool,x:+x.toFixed(2),y:+y.toFixed(2),r:rnd()});fresh="f"+p+"-"+(D.fs[k].length-1);
