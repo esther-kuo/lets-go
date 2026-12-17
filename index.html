@@ -119,12 +119,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hint[hidden]{display:none}
 @keyframes hintIn{from{opacity:0;transform:translateY(-4px)}}
 .toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;text-align:center;animation:hintIn .2s ease-out}
-.cfm{margin:8px 12px 0;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgb(58 34 36 / .12);color:var(--ink);font-size:14px}
-.cfm[hidden]{display:none}
-.cfm p{margin:0 0 10px}
-.cfm div{display:flex;gap:8px}
-.cfm button{flex:1;min-height:34px;border-radius:10px;font-family:Itim,'Huninn',sans-serif;font-size:15px}
-#cfmY{background:var(--red);color:#fff}#cfmN{background:var(--pink);color:var(--red2)}
 .sbtn.er img{width:92%;height:92%}
 .x{min-height:32px;width:32px;display:grid;place-items:center;color:var(--soft);border-radius:50%;background:var(--pink)}
 .x svg{width:16px;height:16px}
@@ -160,14 +154,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button class="tb" id="undo" aria-label="上一步" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="tb" id="redo" aria-label="下一步" title="下一步（Ctrl+Y）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <span class="dv"></span>
+    <button class="tb" id="clr" aria-label="清除這些頁面的印章（可按上一步復原）" title="清除這些頁面的印章（可按上一步復原）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
     <button class="tb" id="ers" aria-label="橡皮擦：點一下擦一個，按住拖曳一路擦" title="橡皮擦：點一下擦一個，按住拖曳一路擦" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 20H20"/><path d="M4.3 15.2l9.9-9.9a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 19.5a2 2 0 0 1-1.4.5H8.4a2 2 0 0 1-1.4-.6l-2.7-2.7a1 1 0 0 1 0-1.5z"/><path d="M9 10.5l5.5 5.5"/></svg></button>
-    <button class="tb" id="clr" aria-label="清除這些頁面的印章" title="清除這些頁面的印章" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
     <span class="dv"></span>
     <button class="tb" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3.5l12 8.8-5.3.8 3.1 6.2-2.6 1.2-3-6.2L6 18z"/></svg></button>
 </div>
   <button class="hdl" id="pClose" aria-label="收起印章" title="收起印章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button>
   <div class="hint" id="hint" role="status" hidden></div>
-  <div class="cfm" id="cfm" role="dialog" aria-label="確認清除" hidden><p id="cfmt"></p><div><button id="cfmY">清除</button><button id="cfmN">取消</button></div></div>
   <div class="sgrid" id="sgrid"></div>
 </aside>
 </div>
@@ -244,7 +237,7 @@ function urUI(){$("undo").disabled=!UNDO.length;$("redo").disabled=!REDO.length}
 const openPages=()=>(narrow()?[pos]:spreadOf(pos)).filter(p=>p!=null&&p>=0&&p<BACK);
 const pageHasStamps=p=>{const D=data(p>>2),k=p&3;return D.fs[k].length||(k===0&&Object.keys(D.s).length)||(k===2&&D.gone.some(Boolean))};
 function clrUI(){const n=openPages().filter(pageHasStamps).length;$("clr").disabled=!n;if(!n)cfm(false)}
-function cfm(o){$("cfm").hidden=!o;$("clr").setAttribute("aria-expanded",o);if(o){$("cfmt").textContent="清掉"+(openPages().length>1?"這兩頁":"這一頁")+"的印章？文字和打勾會保留。";$("cfmN").focus()}}
+function cfm(){}
 function clearOpen(){
   const ps=openPages();if(!ps.length||busy)return;
   ps.forEach(p=>{const D=data(p>>2),k=p&3;D.fs[k]=[];if(k===0)D.s={};if(k===2)D.gone=D.gone.map(()=>false)});
@@ -516,10 +509,7 @@ let hinted=false;
 $("ers").addEventListener("click",()=>{tool=tool==="erase"?null:"erase";renderDrawer();if(tool&&!hinted){hinted=true;hint("點一下擦一個印章，按住拖曳可以一路擦過去")}if(narrow()&&tool)setPanel(false)});
 function hint(t){const h=$("hint");h.textContent=t;h.hidden=false;clearTimeout(hint.t);hint.t=setTimeout(()=>h.hidden=true,3200)}
 function toast(t){let el=document.querySelector(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>el.remove(),3200)}
-$("clr").addEventListener("click",()=>cfm($("cfm").hidden));
-$("cfmY").addEventListener("click",clearOpen);
-$("cfmN").addEventListener("click",()=>{cfm(false);$("clr").focus()});
-$("cfm").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();cfm(false);$("clr").focus()}});
+$("clr").addEventListener("click",clearOpen);
 document.addEventListener("keydown",e=>{
   if(!(e.ctrlKey||e.metaKey)||e.altKey||e.target.matches("input,select,textarea"))return;
   const z=e.key.toLowerCase();
