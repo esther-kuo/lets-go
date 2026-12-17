@@ -83,6 +83,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media(max-width:760px){.slot .page{border-radius:14px}}
 .book.tooling .page[data-p],.book.tooling .page[data-p] *{cursor:none}
 .book.tooling .curl{cursor:pointer}
+.book.tooling .page[data-p]{touch-action:none}
 .follow{position:fixed;z-index:40;pointer-events:none;width:58px;transform:translate(-50%,-50%);opacity:.85;display:none}
 .follow img{width:100%;display:block}.follow.er{width:64px;transform:translate(-28.4%,-67.8%)}.follow .ts{font-size:11px}.follow .ts.en{font-size:9px}
 .bg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;user-select:none}
@@ -103,10 +104,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* floating stamp panel */
 .float{position:absolute;left:16px;top:16px;bottom:16px;width:236px;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgb(58 34 36 / .22);display:flex;flex-direction:column;transform:translateX(calc(-100% - 30px));opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
 .app.popen .float{transform:none;opacity:1;pointer-events:auto}
-.fh{display:flex;align-items:center;gap:6px;padding:12px 12px 0 16px}
+.fh{display:flex;align-items:center;gap:2px;padding:12px 12px 0 12px;position:relative}
 .fh .sp{flex:1}
-.x[disabled]{opacity:.35;cursor:default}
-.x[aria-pressed=true]{color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.dv{width:1px;height:18px;background:var(--line);margin:0 4px}
+.tb{min-height:34px;width:34px;display:grid;place-items:center;color:var(--soft);border-radius:10px;background:transparent;transition:color .15s}
+.tb svg,.x svg{width:18px;height:18px}
+.tb:hover:not([disabled]){color:var(--ink)}
+.tb[disabled]{opacity:.3;cursor:default}
+.tb[aria-pressed=true],.tb[aria-expanded=true]{color:var(--red)}
+.cfm{margin:8px 12px 0;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgb(58 34 36 / .12);color:var(--ink);font-size:14px}
+.cfm[hidden]{display:none}
+.cfm p{margin:0 0 10px}
+.cfm div{display:flex;gap:8px}
+.cfm button{flex:1;min-height:34px;border-radius:10px;font-family:Itim,'Huninn',sans-serif;font-size:15px}
+#cfmY{background:var(--red);color:#fff}#cfmN{background:var(--pink);color:var(--red2)}
 .sbtn.er img{width:92%;height:92%}
 .x{min-height:32px;width:32px;display:grid;place-items:center;color:var(--soft);border-radius:50%;background:var(--pink)}
 .x svg{width:16px;height:16px}
@@ -139,10 +150,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </main>
 <aside class="float" aria-label="印章">
   <div class="fh">
-    <button class="x" id="undo" aria-label="上一步" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="x" id="redo" aria-label="下一步" title="下一步（Ctrl+Y）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
-    <button class="x" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3l12 9-5.2.9 3 6.1-2.4 1.1-3-6.1L6 18z"/></svg></button>
+    <button class="tb" id="ptr" aria-label="游標（停止蓋章）" title="游標（停止蓋章）" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3.5l12 8.8-5.3.8 3.1 6.2-2.6 1.2-3-6.2L6 18z"/></svg></button>
+    <span class="dv"></span>
+    <button class="tb" id="undo" aria-label="上一步" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="tb" id="redo" aria-label="下一步" title="下一步（Ctrl+Y）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <span class="dv"></span>
+    <button class="tb" id="clr" aria-label="清除這些頁面的印章" title="清除這些頁面的印章" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button>
     <span class="sp"></span><button class="x" id="pClose" aria-label="收起印章"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cfm" id="cfm" role="dialog" aria-label="確認清除" hidden><p id="cfmt"></p><div><button id="cfmY">清除</button><button id="cfmN">取消</button></div></div>
   <div class="sgrid" id="sgrid"></div>
 </aside>
 </div>
@@ -215,6 +230,17 @@ const snapOf=k=>{const d=CACHE[k];if(!d)return"null";const c=Object.assign({},d)
 function setBase(k){BASE[k]=snapOf(k)}
 function commit(m,p){const k=mkey(m),now=snapOf(k);if(BASE[k]!==undefined&&BASE[k]!==now){UNDO.push({k,y:YEAR,p,d:BASE[k]});if(UNDO.length>60)UNDO.shift();REDO.length=0}BASE[k]=now;save(m);urUI()}
 function urUI(){$("undo").disabled=!UNDO.length;$("redo").disabled=!REDO.length}
+/* ---------- clear the stamps on the open pages ---------- */
+const openPages=()=>(narrow()?[pos]:spreadOf(pos)).filter(p=>p!=null&&p>=0&&p<BACK);
+const pageHasStamps=p=>{const D=data(p>>2),k=p&3;return D.fs[k].length||(k===0&&Object.keys(D.s).length)||(k===2&&D.gone.some(Boolean))};
+function clrUI(){const n=openPages().filter(pageHasStamps).length;$("clr").disabled=!n;if(!n)cfm(false)}
+function cfm(o){$("cfm").hidden=!o;$("clr").setAttribute("aria-expanded",o);if(o){$("cfmt").textContent="清掉"+(openPages().length>1?"這兩頁":"這一頁")+"的印章？文字和打勾會保留。";$("cfmN").focus()}}
+function clearOpen(){
+  const ps=openPages();if(!ps.length||busy)return;
+  ps.forEach(p=>{const D=data(p>>2),k=p&3;D.fs[k]=[];if(k===0)D.s={};if(k===2)D.gone=D.gone.map(()=>false)});
+  [...new Set(ps.map(p=>p>>2))].forEach(m=>commit(m,ps.find(p=>p>>2===m)));
+  cfm(false);render();
+}
 function stepHist(from,to){
   if(busy||!from.length)return;
   const e=from.pop();to.push({k:e.k,y:e.y,p:e.p,d:snapOf(e.k)});
@@ -305,7 +331,7 @@ function render(){
   const [a,b]=spreadOf(pos),bk=$("book");
   setClosed(pos);
   bk.innerHTML=narrow()?'<div class="slot r">'+pageHTML(pos)+"</div>":slots(a,b);
-  fresh=null;renderSide();
+  fresh=null;renderSide();clrUI();
 }
 function renderSide(){
   const cur=pos<0?-1:pos===BACK?99:pos>>2;
@@ -322,7 +348,7 @@ function go(dir){
 }
 function turnTo(target,dir){
   const bk=$("book");
-  if(target>=0&&target<BACK)data(target>>2);
+  cfm(false);if(target>=0&&target<BACK)data(target>>2);
   if(narrow()||still()){pos=target;render();if(!still()){const pg=bk.querySelector(".page");pg&&pg.animate([{opacity:0,transform:"translateX("+(dir*24)+"px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})}return}
   busy=true;
   const [a,b]=spreadOf(pos),[c,d]=spreadOf(target);
@@ -362,10 +388,33 @@ function rubberAt(x,y){
 const rnd=()=>Math.round(Math.random()*16-8);
 
 /* ---------- events ---------- */
+let rub=null; // 正在用橡皮擦拖曳：{ms: 這次擦到的月份→頁, last: 上一個擦過的格子}
+function eraseAt(cx,cy){
+  const els=document.elementsFromPoint(cx,cy);
+  const pg=els.map(el=>el.closest(".page[data-p]")).find(Boolean);if(!pg)return-1;
+  const p=+pg.dataset.p,m=p>>2,k=p&3,D=data(m);
+  const r=pg.getBoundingClientRect(),x=(cx-r.left)/r.width*100,y=(cy-r.top)/r.height*100,py=y/100*PH;
+  const near=lim=>{let best=-1,bd=lim;D.fs[k].forEach((f,j)=>{const dd=Math.hypot(f.x-x,(f.y-y)*1.42);if(dd<bd){bd=dd;best=j}});return best};
+  let j=near(5);if(j>=0){D.fs[k].splice(j,1);return p}
+  const cell=els.map(el=>el.closest(".cell[data-d]")).find(Boolean);
+  if(cell){
+    const d=cell.dataset.d,key=p+":"+d,a=D.s[d]||[];
+    if(rub.last===key)return-1;rub.last=key; // 拖過同一格只擦一次，離開再回來才會再擦
+    if(a.length){a.pop();if(a.length)D.s[d]=a;else delete D.s[d];return p}
+  }else rub.last=null;
+  j=near(9);if(j>=0){D.fs[k].splice(j,1);return p}
+  if(k===2)for(let i=0;i<13;i++)if(py>=LINES[i]&&py<LINES[i+1]&&x>6&&x<94&&D.gone[i]){D.gone[i]=false;return p}
+  return-1;
+}
+function rubStep(e){const p=eraseAt(e.clientX,e.clientY);if(p>=0){rub.ms.set(p>>2,p);render()}}
+document.addEventListener("pointermove",e=>{if(rub)rubStep(e)});
+const rubEnd=()=>{if(!rub)return;const r=rub;rub=null;r.ms.forEach((p,m)=>commit(m,p))};
+document.addEventListener("pointerup",rubEnd);document.addEventListener("pointercancel",rubEnd);
 $("book").addEventListener("pointerdown",e=>{
   if(busy||!tool||e.target.closest("[data-turn]"))return;
   const pg=e.target.closest(".page[data-p]");if(!pg)return;
   e.preventDefault();
+  if(tool==="erase"){rub={ms:new Map(),last:null};rubStep(e);return}
   const p=+pg.dataset.p,m=p>>2,k=p&3,D=data(m);
   const r=pg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,py=y/100*PH;
   const near=lim=>{let best=-1,bd=lim;D.fs[k].forEach((f,j)=>{const dd=Math.hypot(f.x-x,(f.y-y)*1.42);if(dd<bd){bd=dd;best=j}});return best};
@@ -453,6 +502,10 @@ $("pClose").addEventListener("click",()=>setPanel(false));
 $("undo").addEventListener("click",()=>stepHist(UNDO,REDO));
 $("redo").addEventListener("click",()=>stepHist(REDO,UNDO));
 $("ptr").addEventListener("click",()=>{tool=null;renderDrawer()});
+$("clr").addEventListener("click",()=>cfm($("cfm").hidden));
+$("cfmY").addEventListener("click",clearOpen);
+$("cfmN").addEventListener("click",()=>{cfm(false);$("clr").focus()});
+$("cfm").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();cfm(false);$("clr").focus()}});
 document.addEventListener("keydown",e=>{
   if(!(e.ctrlKey||e.metaKey)||e.altKey||e.target.matches("input,select,textarea"))return;
   const z=e.key.toLowerCase();
