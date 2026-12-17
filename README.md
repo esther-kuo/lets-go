@@ -1,4 +1,4 @@
-# 拉屎狗 Let's Go 職場續命手帳
+# Let's Go 打工人專用手帳
 
 一本可以在網頁上翻頁的上班族手帳：每個月有月曆、Let's Glow、Let It Go、How's It Going 四頁，可以蓋印章、用橡皮擦擦掉、直接打字。
 
